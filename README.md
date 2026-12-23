@@ -43,7 +43,7 @@
 
 ```bash
 # 1. 克隆并一键初始化（创建隔离 .venv + 离线中文语义依赖；国内可加 --mirror 走清华源）
-git clone https://github.com/Blues2142/local_rag_mcp.git
+git clone https://github.com/trend-ever/local_rag_mcp.git
 cd local_rag_mcp
 bash scripts/setup.sh --mirror    # 或 --zero-dep 仅用纯标准库
 

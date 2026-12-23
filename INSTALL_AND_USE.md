@@ -21,7 +21,7 @@
 ### 第 1 步：解压并一键初始化（macOS / Linux）
 
 ```bash
-git clone https://github.com/Blues2142/local_rag_mcp.git
+git clone https://github.com/trend-ever/local_rag_mcp.git
 cd local_rag_mcp
 
 # 方式 A（推荐）：安装离线中文语义 + PDF/中文分词增强依赖（国内网络建议加 --mirror）
