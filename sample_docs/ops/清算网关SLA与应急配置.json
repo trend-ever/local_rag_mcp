@@ -1,0 +1,15 @@
+{
+  "service": "settlement-gateway-demo",
+  "version": "2.4.0",
+  "sla": {
+    "availability_target": "99.95%",
+    "p99_latency_ms": 350,
+    "failover_rto_seconds": 30
+  },
+  "runbook_steps": [
+    "步骤1：确认告警错误码是否属于 ERR_502 上游网关超时",
+    "步骤2：核对备用清算通道健康探针状态",
+    "步骤3：通过配置中心执行灰度切流 20% -> 100%",
+    "步骤4：在值班工单记录切流时间与影响商户数"
+  ]
+}

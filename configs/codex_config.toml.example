@@ -1,0 +1,14 @@
+# 追加到 ~/.codex/config.toml（请先备份原文件，不要覆盖已有 mcp_servers！）
+# 请将 /ABS/PATH/TO/local-rag-demo 替换为本目录的真实绝对路径。
+# 如需真实语义向量，请在终端先设置环境变量 DASHSCOPE_API_KEY 或 OPENAI_API_KEY（切勿硬编码进仓库文件）。
+
+[mcp_servers.local-rag]
+command = "python3"
+args = ["-m", "local_rag", "serve-mcp"]
+
+[mcp_servers.local-rag.env]
+PYTHONPATH = "/ABS/PATH/TO/local-rag-demo/src"
+LOCAL_RAG_HOME = "~/.local-rag"
+# 可选：若想使用 OpenAI 兼容 / DashScope Embedding，取消注释并在宿主环境变量提供 API Key
+# LOCAL_RAG_EMBED_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+# LOCAL_RAG_EMBED_MODEL = "text-embedding-v3"

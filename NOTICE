@@ -1,0 +1,14 @@
+local_rag_mcp (v0.0.1-alpha)
+Copyright 2026 local_rag_mcp Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Default dependency policy: Permissive licenses only (PSF-2.0 / MIT / BSD / Apache-2.0).
+Strictly excluded from default dependencies: AGPL / GPL copyleft packages (PyMuPDF,
+pymupdf4llm, MinerU local engine, antiword).
+
+Optional Third-Party Notices (when optional extras are installed):
+- fastembed (Apache-2.0), onnxruntime (MIT), tokenizers (Apache-2.0)
+- pypdf (BSD-3-Clause) & cryptography (Apache-2.0 OR BSD-3-Clause)
+- pdfplumber (MIT), pdfminer.six (MIT), Pillow (MIT-CMU)
+- openpyxl (MIT) & et-xmlfile (MIT)
+- rjieba (MIT), numpy (BSD-3-Clause), sqlite-vec (MIT OR Apache-2.0)

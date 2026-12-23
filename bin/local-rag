@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Portable launcher for local-rag-demo (resolves symlinks dynamically; prefers isolated .venv)
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+DEMO_ROOT="$(cd -P "${SCRIPT_DIR}/.." >/dev/null 2>&1 && pwd)"
+DEMO_SRC="${DEMO_ROOT}/src"
+
+if [ -n "${PYTHONPATH:-}" ]; then
+  export PYTHONPATH="${DEMO_SRC}:${PYTHONPATH}"
+else
+  export PYTHONPATH="${DEMO_SRC}"
+fi
+
+if [ -x "${DEMO_ROOT}/.venv/bin/python3" ]; then
+  exec "${DEMO_ROOT}/.venv/bin/python3" -m local_rag "$@"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 -m local_rag "$@"
+fi
+exec /usr/bin/python3 -m local_rag "$@"

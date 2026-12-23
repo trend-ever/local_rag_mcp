@@ -1,0 +1,29 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Local SQLite databases & model caches
+*.db
+*.db-wal
+*.db-shm
+.local-rag/
+
+# Secrets & local user configs
+.env
+.env.*
+configs/*.local.json
+*.bak-*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

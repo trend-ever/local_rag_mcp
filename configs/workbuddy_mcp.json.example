@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "local-rag": {
+      "command": "python3",
+      "args": ["-m", "local_rag", "serve-mcp"],
+      "env": {
+        "PYTHONPATH": "/ABS/PATH/TO/local-rag-demo/src",
+        "LOCAL_RAG_HOME": "~/.local-rag"
+      }
+    }
+  }
+}
